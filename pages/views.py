@@ -63,8 +63,8 @@ def note_delete(request, pk):
 def search(request):
     q = request.GET.get('q', '')
     cursor = connection.cursor()
-    cursor.execute(f"SELECT id, title FROM pages_note WHERE title LIKE '%{q}%'")
+    cursor.execute(f"SELECT id, title FROM pages_note WHERE user_id = {request.user.id} AND title LIKE '%{q}%'")
     # FLAW 1
-    # cursor.execute("SELECT id, title FROM pages_note WHERE title LIKE %s", ['%' + q + '%'])
+    # cursor.execute("SELECT id, title FROM pages_note WHERE user_id = %s AND title LIKE %s", [request.user.id, '%' + q + '%'])
     rows = cursor.fetchall()
     return render(request, 'pages/note_list.html', {'items': rows})

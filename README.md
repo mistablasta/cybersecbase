@@ -1,4 +1,4 @@
-# Cyber Security Base 2026 — Course Project
+# Cyber Security Base 2026 / Introduction to Cyber Security: MOOC, Course Project
 
 Django super simple notes app that contains 5 security flaws (OWASP Top 10, 2021 list). The fixes are commented out.
 

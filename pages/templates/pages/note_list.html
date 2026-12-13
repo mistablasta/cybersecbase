@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Notes</title></head>
+<body>
+<h1>Notes</h1>
+<form action="/logout/" method="post">{% csrf_token %}<button type="submit">Logout</button></form><br>
+{% if note %}
+<h2>{{ note.title }}</h2>
+<p>{{ note.body }}</p>
+<a href="/notes/">Back</a>
+{% else %}
+<form action="/notes/new/" method="post">
+    {% csrf_token %}
+    <label>Title: <input type="text" name="title"></label>
+    <label>Body: <textarea name="body"></textarea>
+    <button type="submit">Save</button>
+</form>
+<form action="/search/" method="get">
+    <input type="text" name="q">
+    <button type="submit">Search</button>
+</form>
+<ul>
+{% for item in items %}
+    <li><a href="/notes/{{ item.0 }}/">{{ item.1 }}</a>
+    <a href="/notes/{{ item.0 }}/delete/">delete</a></li>
+{% empty %}
+    <li>No notes.</li>
+{% endfor %}
+</ul>
+{% endif %}
+</body>
+</html>
